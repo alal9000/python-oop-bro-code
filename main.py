@@ -1,8 +1,7 @@
+# grand parent class
 class Animal:
-
     def __init__(self, name):
         self.name = name
-        self.is_alive = True
 
     def eat(self):
         print(f"{self.name} is eating")
@@ -11,23 +10,32 @@ class Animal:
         print(f"{self.name} is sleeping")
 
 
-class Dog(Animal):
-    def speak(self):
-        print("WOOF!")
+# parent classes
+class Prey(Animal):
+    def flee(self):
+        print(f"{self.name} is fleeing")
 
 
-class Cat(Animal):
-    def speak(self):
-        print("MEOW!")
+class Predator(Animal):
+    def hunt(self):
+        print(f"{self.name} is hunting")
 
 
-class Mouse(Animal):
-    def speak(self):
-        print("SQUEEK!")
+# child classes
+class Rabbit(Prey):
+    pass
 
 
-dog = Dog("Scooby")
-cat = Cat("Ollie")
-mouse = Mouse("Mickey")
+class Hawk(Predator):
+    pass
 
-mouse.speak()
+
+class Fish(Prey, Predator):
+    pass
+
+
+rabbit = Rabbit("Bugs")
+hawk = Hawk("Tony")
+fish = Fish("Nemo")
+
+fish.hunt()
