@@ -1,41 +1,41 @@
-# grand parent class
-class Animal:
-    def __init__(self, name):
-        self.name = name
-
-    def eat(self):
-        print(f"{self.name} is eating")
-
-    def sleep(self):
-        print(f"{self.name} is sleeping")
+from abc import ABC, abstractmethod
 
 
-# parent classes
-class Prey(Animal):
-    def flee(self):
-        print(f"{self.name} is fleeing")
+class Vehicle(ABC):
+
+    @abstractmethod
+    def go(self):
+        pass
+
+    @abstractmethod
+    def stop(self):
+        pass
 
 
-class Predator(Animal):
-    def hunt(self):
-        print(f"{self.name} is hunting")
+class Car(Vehicle):
+    def go(self):
+        print("You drive the car")
+
+    def stop(self):
+        print("You stop the car")
 
 
-# child classes
-class Rabbit(Prey):
-    pass
+class Motorcycle(Vehicle):
+    def go(self):
+        print("You ride the motorcycle")
+
+    def stop(self):
+        print("You stop the motorcycle")
 
 
-class Hawk(Predator):
-    pass
+class Boat(Vehicle):
+    def go(self):
+        print("You sail the boat")
+
+    def stop(self):
+        print("You anchor the boat")
 
 
-class Fish(Prey, Predator):
-    pass
-
-
-rabbit = Rabbit("Bugs")
-hawk = Hawk("Tony")
-fish = Fish("Nemo")
-
-fish.hunt()
+boat = Boat()
+boat.go()
+boat.stop()
