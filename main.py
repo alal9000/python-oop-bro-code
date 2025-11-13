@@ -1,41 +1,47 @@
-from abc import ABC, abstractmethod
+# parent class
+class Shape:
+    def __init__(self, color, is_filled):
+        self.color = color
+        self.is_filled = is_filled
+
+    def describe(self):
+        return f"It is {self.color} and {'filled' if self.is_filled else 'not filled'}"
 
 
-class Vehicle(ABC):
+# child class
+class Circle(Shape):
+    def __init__(self, color, is_filled, radius):
+        super().__init__(color, is_filled)
+        self.radius = radius
 
-    @abstractmethod
-    def go(self):
-        pass
-
-    @abstractmethod
-    def stop(self):
-        pass
-
-
-class Car(Vehicle):
-    def go(self):
-        print("You drive the car")
-
-    def stop(self):
-        print("You stop the car")
+    def describe(self):
+        base_description = super().describe()
+        return f"It is a circle with a radius of {self.radius}cm. " + base_description
 
 
-class Motorcycle(Vehicle):
-    def go(self):
-        print("You ride the motorcycle")
+class Square(Shape):
+    def __init__(self, color, is_filled, width):
+        super().__init__(color, is_filled)
+        self.width = width
 
-    def stop(self):
-        print("You stop the motorcycle")
-
-
-class Boat(Vehicle):
-    def go(self):
-        print("You sail the boat")
-
-    def stop(self):
-        print("You anchor the boat")
+    def describe(self):
+        print(f"It is a square with an area of {self.width * self.width}cm^2")
+        super().describe()
 
 
-boat = Boat()
-boat.go()
-boat.stop()
+class Triangle(Shape):
+    def __init__(self, color, is_filled, width, height):
+        super().__init__(color, is_filled)
+        self.width = width
+        self.height = height
+
+    def describe(self):
+        print(f"It is a triangle with an area of {(self.width * self.height) / 2}cm^2")
+        super().describe()
+
+
+circle = Circle(color="red", is_filled=True, radius=5)
+square = Square(color="blue", is_filled=False, width=6)
+triangle = Triangle(color="yellow", is_filled=True, width=7, height=8)
+
+print(circle.describe())
