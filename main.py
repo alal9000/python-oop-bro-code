@@ -1,47 +1,48 @@
+from abc import ABC, abstractmethod
+
+
 # parent class
 class Shape:
-    def __init__(self, color, is_filled):
-        self.color = color
-        self.is_filled = is_filled
 
-    def describe(self):
-        return f"It is {self.color} and {'filled' if self.is_filled else 'not filled'}"
+    @abstractmethod
+    def area(self):
+        pass
 
 
 # child class
 class Circle(Shape):
-    def __init__(self, color, is_filled, radius):
-        super().__init__(color, is_filled)
+
+    def __init__(self, radius):
         self.radius = radius
 
-    def describe(self):
-        base_description = super().describe()
-        return f"It is a circle with a radius of {self.radius}cm. " + base_description
+    def area(self):
+        return 3.14 * (self.radius**2)
 
 
 class Square(Shape):
-    def __init__(self, color, is_filled, width):
-        super().__init__(color, is_filled)
-        self.width = width
+    def __init__(self, side):
+        self.side = side
 
-    def describe(self):
-        print(f"It is a square with an area of {self.width * self.width}cm^2")
-        super().describe()
+    def area(self):
+        return self.side**2
 
 
 class Triangle(Shape):
-    def __init__(self, color, is_filled, width, height):
-        super().__init__(color, is_filled)
-        self.width = width
+    def __init__(self, base, height):
+        self.base = base
         self.height = height
 
-    def describe(self):
-        print(f"It is a triangle with an area of {(self.width * self.height) / 2}cm^2")
-        super().describe()
+    def area(self):
+        return self.base * self.height * 0.5
 
 
-circle = Circle(color="red", is_filled=True, radius=5)
-square = Square(color="blue", is_filled=False, width=6)
-triangle = Triangle(color="yellow", is_filled=True, width=7, height=8)
+class Pizza(Circle):
+    def __init__(self, topping, radius):
+        super().__init__(radius)
+        self.topping = topping
 
-print(circle.describe())
+
+shapes = [Circle(4), Square(5), Triangle(6, 7), Pizza("Pepperoni", 15)]
+
+for shape in shapes:
+    print(f"{shape.area()}cm²")
