@@ -11,3 +11,9 @@
 -instance variables: A variable that belongs to a class instance rather than the class itself. Its usually defined inside the class constructor and its initial values usually passed in when the constructor is called, however they can be given default values inside the constructor so the caller does not need to pass anything in when initializing the object. They also can be defined directly on an exisiting object and not defined inside its constructor.
 
 -instance methods: best for operations on instances of the class (objects)
+
+-magic methods: dunder methods such as `__init__`. They are automatically called by many of Python's built in operations. ie: `__str__` -> defines the string representation of an object -> print(obj), `__eq__` -> defines equality comparison -> print(obj == obj), `__gt__` -> defines greater than comparison -> print(obj > obj). These magic methods basically let you customize how these built in operations / operators work under the hood (ie: <, >, ==, >=, <=)
+
+-the 'in' keyword is a membership operator
+
+-the '[]' is the indexing operator, for dicts we can access a value by key, for list, tuple or string access an element by numeric index, for objects we can customize its behviour with `__getitem__` and `__setitem__`
